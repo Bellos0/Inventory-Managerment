@@ -1,0 +1,88 @@
+﻿<Window
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Inventory_Managerment"
+        xmlns:SqlClient="clr-namespace:System.Data.SqlClient;assembly=System.Data.SqlClient" 
+        x:Class="Inventory_Managerment.ManagementUser"
+        mc:Ignorable="d"
+        x:Name="ManagermentUser"
+        HorizontalAlignment="Center" 
+        VerticalAlignment="Center"
+        Title="Management User" Height="435" Width="865"
+        Loaded="ManagermentUser_Loaded"
+        >
+    <Grid>
+        <Grid.LayoutTransform>
+            <ScaleTransform x:Name="application_transform" 
+         ScaleX="{Binding ElementName=ManagementUser}"
+         ScaleY="{Binding ElementName=ManagementUser}"
+                     CenterX="0"
+                     CenterY="0"
+         />
+        </Grid.LayoutTransform>
+        <Image Stretch="Fill" Source="/Image/User.png"/>
+        <DockPanel x:Name="dockMU" LastChildFill="False" 
+                   
+                   VerticalAlignment="Top"
+                   Height="100" Background="#FFFD0000" 
+                   Width="{Binding ElementName=ManagermentUser}"
+                   />
+        <Label Content="Management User" Background="{Binding ElementName=dock1}"
+               FontFamily="arial" FontSize="26" 
+               Width="auto" 
+               Height="auto" 
+               Margin="306,21,305,297" 
+       />
+        <TextBox x:Name="txb_username" HorizontalAlignment="Left" 
+                 Margin="22,112,0,0" TextWrapping="Wrap" 
+                 Text="User Name" VerticalAlignment="Top" Width="220" 
+                 FontFamily="Arial" FontSize="20" Height="NaN"
+                 MouseDoubleClick="txb_username_MouseDoubleClick"
+                 />
+        <TextBox x:Name="txb_fullname" 
+                 HorizontalAlignment="Left" Margin="22,158,0,0" 
+                 TextWrapping="Wrap" Text="Full Name" 
+                 VerticalAlignment="Top" 
+                 Width="{Binding ActualWidth, ElementName=txb_username, Mode=OneWay}" 
+                 FontFamily="Arial" FontSize="20" Height="NaN" 
+                 MouseDoubleClick="txb_fullname_MouseDoubleClick" />
+        <TextBox x:Name="txb_pass" 
+                 HorizontalAlignment="Left" Margin="22,203,0,0" 
+                 TextWrapping="Wrap" Text="Password" 
+                 VerticalAlignment="Top" 
+                 Width="{Binding ActualWidth, ElementName=txb_username, Mode=OneWay}" 
+                 FontFamily="Arial" FontSize="20" Height="NaN" 
+                 MouseDoubleClick="txb_pass_MouseDoubleClick"/>
+        <TextBox x:Name="txb_phoneNum" 
+                 HorizontalAlignment="Left" Margin="22,249,0,0" 
+                 TextWrapping="Wrap" Text="Telephone" VerticalAlignment="Top"
+                 Width="{Binding ActualWidth, ElementName=txb_username, Mode=OneWay}" 
+                 FontFamily="Arial" FontSize="20" Height="NaN" 
+                 MouseDoubleClick="txb_phoneNum_MouseDoubleClick"/>
+        <Button x:Name="but_add" Content="Add" HorizontalAlignment="Left" Margin="22,292,0,0" VerticalAlignment="Top" Background="Red" FontFamily="Arial" FontSize="20" Width="70" Height="40" Click="but_add_Click"/>
+        <Button x:Name="but_edit" Content="Edit" HorizontalAlignment="Left" Margin="97,292,0,0" VerticalAlignment="Top" Background="Red" FontFamily="Arial" FontSize="20" Width="{Binding ActualWidth, ElementName=but_add, Mode=OneWay}" Height="40"
+                Click="but_edit_Click"/>
+        <Button x:Name="but_delate" Content="Delete" HorizontalAlignment="Left" Margin="172,292,0,0" VerticalAlignment="Top" Background="Red" FontFamily="Arial" FontSize="20" Width="{Binding ActualWidth, ElementName=but_add, Mode=OneWay}" Height="40" Click="but_delate_Click"/>
+        <Button x:Name="but_home" Content="Home" HorizontalAlignment="Left" 
+                Margin="97,342,0,0" VerticalAlignment="Top" Background="Red" 
+                FontFamily="Arial" FontSize="20" 
+                Width="{Binding ActualWidth, ElementName=but_add, Mode=OneWay}" 
+                Height="40" Click="but_home_Click"
+                />
+        <DataGrid x:Name="usersDV" d:ItemsSource="{d:SampleData ItemCount=3}" 
+                  Margin="364,158,103,53" FontFamily="Arial" FontSize="14" 
+                  MouseUp="usersDV_MouseUp"
+                  
+                  />
+        <Label Content="User List"
+            FontFamily="arial" FontSize="26" 
+            Width="auto" Height="auto"
+            Margin="499,100,238,271" Background="Transparent"
+               Foreground="White"
+       />
+        
+
+    </Grid>
+</Window>

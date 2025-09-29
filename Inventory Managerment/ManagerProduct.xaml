@@ -1,0 +1,136 @@
+﻿<Window x:Class="Inventory_Managerment.ManagerProduct"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Inventory_Managerment"
+        mc:Ignorable="d"
+        x:Name="ManPro"
+        Loaded="ManPro_Loaded"
+        Title="Management Product" Height="450" Width="800">
+    <Grid>
+        <Grid.LayoutTransform>
+            <ScaleTransform
+                ScaleX="{Binding ElementName=ManPro}"
+                ScaleY="{Binding ElementName=ManPro}"
+                CenterX="0"
+                CenterY="0"
+                >
+            </ScaleTransform>
+        </Grid.LayoutTransform>
+        <Image x:Name="Category_image" 
+       Source="/Image/Product.png" 
+       Stretch="Fill"
+       />
+
+        <TextBox x:Name="txb_proQty" HorizontalAlignment="Left" 
+            Margin="22,172,0,0" TextWrapping="Wrap" 
+            Text="Product Q'ty" VerticalAlignment="Top" Width="220" 
+            FontFamily="Arial" FontSize="20" Height="NaN"
+            MouseDoubleClick="txb_proQty_MouseDoubleClick"
+                 />
+        <TextBox x:Name="txb_proprice" 
+            HorizontalAlignment="Left" Margin="22,0,0,0" 
+            TextWrapping="Wrap" Text="product Price" 
+            VerticalAlignment="Center" 
+            Width="220" 
+            FontFamily="Arial" FontSize="20" Height="NaN" 
+            MouseDoubleClick="txb_proprice_MouseDoubleClick" />
+        <Button x:Name="but_add_pro" Content="Add" HorizontalAlignment="Left" 
+            Margin="28,334,0,0" VerticalAlignment="Top" Background="Red" 
+            FontFamily="Arial" FontSize="20" Width="70" Height="40" 
+                Click="but_add_pro_Click"
+            />
+        <Button x:Name="but_edit_pro" Content="Edit" HorizontalAlignment="Left" 
+            Margin="103,334,0,0" VerticalAlignment="Top" Background="Red" 
+            FontFamily="Arial" FontSize="20" Width="70" Height="40"
+                Click="but_edit_pro_Click"
+              />
+        <Button x:Name="but_delete_pro" Content="Delete" HorizontalAlignment="Left" 
+            Margin="178,334,0,0" VerticalAlignment="Top" Background="Red" 
+                FontFamily="Arial" FontSize="20" 
+            Width="{Binding ActualWidth, ElementName=but_add, Mode=OneWay}" 
+                Height="40" 
+                Click="but_delete_pro_Click"
+            />
+        <Button x:Name="but_home_cat" Content="Home" HorizontalAlignment="Left" 
+            Margin="103,384,0,0" VerticalAlignment="Top" Background="Red" 
+            FontFamily="Arial" FontSize="20" 
+                Width="{Binding ActualWidth, ElementName=but_add, Mode=OneWay}" 
+                Height="40"
+                Click="but_home_cat_Click"/>
+        <TextBox x:Name="txb_proID" HorizontalAlignment="Left" 
+            Margin="22,87,0,0" TextWrapping="Wrap" 
+            Text="Product ID" VerticalAlignment="Top" Width="220" 
+            FontFamily="Arial" FontSize="20" Height="NaN"
+            MouseDoubleClick="txb_proID_MouseDoubleClick"
+                 />
+        <TextBox x:Name="txb_proname" 
+            HorizontalAlignment="Left" Margin="22,129,0,0" 
+            TextWrapping="Wrap" Text="Product Name" 
+            VerticalAlignment="Top" 
+            Width="220" 
+            FontFamily="Arial" FontSize="20" Height="NaN" 
+            MouseDoubleClick="txb_proname_MouseDoubleClick"/>
+        <DockPanel x:Name="dockManCat" LastChildFill="False" 
+ 
+            VerticalAlignment="Top"
+            Height="80" Background="#FFFD0000" 
+            Width="{Binding ElementName=ManPro}"
+                   />
+        <Label Content="Management Product" Background="{Binding ElementName=dock1}"
+            FontFamily="arial" FontSize="26" 
+            VerticalAlignment="Top"
+            Width="auto" 
+            Height="auto" 
+            Margin="254,21,237,0" 
+       />
+        <Label Content="Product List"
+            FontFamily="arial" FontSize="18" 
+            VerticalAlignment="Top"
+            Width="auto" 
+            Height="auto" Margin="480,96,207,0"
+               Background="White"
+             
+       />
+        <DataGrid x:Name="ManProDV" d:ItemsSource="{d:SampleData ItemCount=5}" 
+            Margin="329,217,18,75" FontFamily="Arial" FontSize="14"      
+            MouseUp="ManProDV_MouseUp"                 
+                  />
+        <ComboBox x:Name="cb_proCat" HorizontalAlignment="Left" 
+                  Margin="22,287,0,0" 
+                  VerticalAlignment="Top" Width="218"
+                  Text="Product Category" FontFamily="arial" 
+                  FontSize="18" MaxDropDownHeight="366"
+                  SelectedValuePath="CatName"
+                  DisplayMemberPath="CatName"
+                  />
+        <TextBox x:Name="txb_ProDes" 
+            HorizontalAlignment="Left" Margin="22,248,0,0" 
+            TextWrapping="Wrap" Text="Description" 
+            VerticalAlignment="Top" 
+            Width="220" 
+            FontFamily="Arial" FontSize="20" Height="NaN" 
+            MouseDoubleClick="txb_ProDes_MouseDoubleClick" >
+
+        </TextBox>
+        <Button x:Name="butfilter" Content="Filter" HorizontalAlignment="Left" 
+            Margin="588,141,0,0" VerticalAlignment="Top" Background="Red" 
+            FontFamily="Arial" FontSize="16" Width="70" Height="27" 
+            Click="butfilter_Click"
+            />
+        <ComboBox x:Name="cb_proCat_filter" HorizontalAlignment="Left" 
+            Margin="345,147,0,0"
+            VerticalAlignment="Top" Width="218"
+            Text="Product Category" FontFamily="arial" 
+            FontSize="18" MaxDropDownHeight="366"
+            SelectedValuePath="CatName"
+            DisplayMemberPath="CatName"
+                  />
+        <Button x:Name="but_refesh" Content="Refresh" HorizontalAlignment="Left" 
+            Margin="678,142,0,0" VerticalAlignment="Top" Background="Red" 
+            FontFamily="Arial" FontSize="16" Width="70" Height="27" 
+            Click="but_refesh_Click"
+            />
+    </Grid>
+</Window>

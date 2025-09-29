@@ -1,0 +1,172 @@
+﻿<Window x:Class="Inventory_Managerment.ManagermentOrders"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Inventory_Managerment"
+        mc:Ignorable="d"
+        x:Name="Man_Ord"
+        Loaded="Man_Ord_Loaded"
+        Title="Managerment Orders" Height="500" Width="1000">
+    <Grid Margin="0,0,0,-6">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="32*"/>
+            <ColumnDefinition Width="39*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.LayoutTransform>
+            <ScaleTransform 
+                ScaleX="{Binding ElementName=Man_Ord}"
+                ScaleY="{Binding ElementName=Man_Ord}"
+                CenterX="0"
+                CenterY="0"
+                ></ScaleTransform>
+        </Grid.LayoutTransform>
+        <DockPanel x:Name="dockManCat" LastChildFill="False" 
+ 
+            VerticalAlignment="Top"
+            Height="61" Background="#FFFD0000" 
+            Width="{Binding ElementName=ManPro, Mode=OneWay}" 
+                   Grid.ColumnSpan="2" Margin="0,0,66,0"
+                   />
+        <Label Content="Management Order" Background="{Binding ElementName=dock1}"
+            FontFamily="arial" FontSize="26" 
+            VerticalAlignment="Top"
+            Width="auto" 
+            Height="40" 
+            Margin="14,11,274,0" Grid.Column="1" 
+       />
+        <Label Content="Custumer List"
+            FontFamily="arial" FontSize="18" 
+            VerticalAlignment="Top"
+            Width="auto" 
+            Height="31" Margin="105,67,26,0"
+            Background="White"
+             
+       />
+        <DataGrid x:Name="CusOrdDV" d:ItemsSource="{d:SampleData ItemCount=5}" 
+            Margin="32,98,28,187" FontFamily="Arial" FontSize="14"      
+            MouseUp="CusOrdDV_MouseUp"    
+                  AutoGenerateColumns="True"
+                  />
+        <TextBox x:Name="txb_OrdID" HorizontalAlignment="Left" 
+            Margin="34,254,0,0" TextWrapping="Wrap" 
+            Text="" VerticalAlignment="Top" Width="220" 
+            FontFamily="Arial" FontSize="16" Height="20"
+           
+                 />
+        <TextBox x:Name="txb_CusID_Ord" 
+            HorizontalAlignment="Left" Margin="34,279,0,0" 
+            TextWrapping="Wrap" Text="Custumer ID" 
+            VerticalAlignment="Top" 
+            Width="220" 
+            FontFamily="Arial" FontSize="16" Height="20" 
+            
+                 />
+        <DatePicker x:Name="timepicker" 
+                    HorizontalAlignment="Left" Margin="34,357,0,0" 
+                    VerticalAlignment="Top" Width="220" Height="28"
+                    Background="Red" Foreground="Black"
+                    >
+            <DatePicker.BorderBrush>
+                <LinearGradientBrush EndPoint="0.5,0" StartPoint="0.5,1">
+                    <GradientStop Color="#FFA3AEB9"/>
+                    <GradientStop Color="#FF8399A9" Offset="0.375"/>
+                    <GradientStop Color="#FF718597" Offset="0.375"/>
+                    <GradientStop Color="#FF3475A5" Offset="1"/>
+                </LinearGradientBrush>
+            </DatePicker.BorderBrush>
+        </DatePicker>
+        <Label Content="Order time"
+            FontFamily="arial" FontSize="14" 
+            VerticalAlignment="Top"
+            Width="auto" 
+            Height="28" Margin="34,329,27,0"
+            Background="White" FontWeight="Bold"
+             
+       />
+        <DataGrid x:Name="ManProDV_Ord" d:ItemsSource="{d:SampleData ItemCount=5}" 
+            Margin="3,98,120,263" FontFamily="Arial" FontSize="14"      
+            MouseUp="ManProDV_Ord_MouseUp" Grid.Column="1"  
+                  AutoGenerateColumns="True"
+                  />
+        <ComboBox x:Name="cb_proCat_filter_Ord" 
+                  HorizontalAlignment="Left" 
+                    Margin="132,67,0,0"
+                    VerticalAlignment="Top" Width="204"
+                    Text="Product Category" FontFamily="arial" 
+                    FontSize="16" MaxDropDownHeight="366"
+                    SelectedValuePath="Catname"
+                    DisplayMemberPath="Catname" Height="21"
+                  SelectionChanged="cb_proCat_filter_Ord_SelectionChanged" Grid.Column="1"
+                  />
+        <DataGrid x:Name="dg_order_detail" d:ItemsSource="{d:SampleData ItemCount=5}" 
+                  Margin="5,277,120,81" AutoGenerateColumns="True" Grid.Column="1"  
+                  
+                  >
+
+        </DataGrid>
+        <TextBox x:Name="txb_CusName_Ord" 
+            HorizontalAlignment="Left" Margin="34,305,0,0" 
+            TextWrapping="Wrap" Text="Custumer Name" 
+            VerticalAlignment="Top" 
+            Width="220" 
+            FontFamily="Arial" FontSize="16" Height="20" 
+            
+                 />
+        <Label Content="Qualities:"
+            FontFamily="arial" FontSize="14" 
+            VerticalAlignment="Center"
+            Width="auto" 
+            Height="27" Margin="59,0,304,0"
+            Background="White" Grid.Column="1"
+             
+       />
+        <TextBox x:Name="txb_input_Qty" HorizontalAlignment="Left" 
+            Margin="113,0,0,0" TextWrapping="NoWrap"
+                 BorderBrush="Black"
+            Text="" VerticalAlignment="Center" Width="110" 
+            FontFamily="Arial" FontSize="16" Height="21" Grid.Column="1"
+           
+                 />
+        <Button x:Name="but_add_pro" Content="Add to Order List" HorizontalAlignment="Center" VerticalAlignment="Center" Background="Red" 
+            FontFamily="Arial" FontSize="14" Width="115" Height="20" 
+            Click="but_addOrder_pro_Click" Grid.Column="1"
+            />
+        <Label Content="Total Amount:"
+            FontFamily="arial" FontSize="14" 
+            VerticalAlignment="Top"
+            Width="auto" 
+            Height="26" Margin="113,411,343,0"
+            Background="White" Grid.Column="1"
+             
+       />
+        <TextBox x:Name="txb_totalAmount" HorizontalAlignment="Left" 
+            Margin="222,414,0,0" TextWrapping="NoWrap" 
+            Text="" VerticalAlignment="Top" Width="110" 
+            FontFamily="Arial" FontSize="16" Height="20"       
+            BorderBrush="#FF000619" Grid.Column="1"
+           
+                 />
+        <Button x:Name="but_viewOrder" Content="View Order" HorizontalAlignment="Left" VerticalAlignment="Top" Background="Red" 
+            FontFamily="Arial" FontSize="14" Width="91" Height="36" 
+            Click="but_viewOrder_Click" Margin="163,406,0,0" FontWeight="Bold"
+            />
+        <Button x:Name="but_insertOrder" Content="Insert Order" HorizontalAlignment="Left" VerticalAlignment="Top" Background="Red" 
+            FontFamily="Arial" FontSize="14" Width="98" Height="39" 
+            Click="but_insertOrder_Click" Margin="32,403,0,0" FontWeight="Bold"
+            />
+        <Button x:Name="but_checkOrderID" Content="Regeneration ID" HorizontalAlignment="Left" VerticalAlignment="Top" Background="Red" 
+            FontFamily="Arial" FontSize="14" Width="135" Height="36" 
+            Click="but_checkOrderID_Click" Margin="265,406,0,0" FontWeight="Bold"
+            />
+        <Button x:Name="but_creatOrderID" Content="Creat" HorizontalAlignment="Left" VerticalAlignment="Top" Background="Red" 
+            FontFamily="Arial" FontSize="14" Width="56" Height="20" 
+            Click="but_creatOrderID_Click" Margin="265,254,0,0" FontWeight="Bold"
+            />
+        <Button x:Name="but_home" Content="Home" HorizontalAlignment="Left" VerticalAlignment="Top" Background="Red" 
+            FontFamily="Arial" FontSize="14" Width="135" Height="36" 
+            Click="but_home_Click" Margin="265,353,0,0" FontWeight="Bold"
+            />
+
+    </Grid>
+</Window>

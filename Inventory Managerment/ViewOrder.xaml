@@ -1,0 +1,35 @@
+﻿<Window x:Class="Inventory_Managerment.ViewOrder"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Inventory_Managerment"
+        mc:Ignorable="d"
+        x:Name="View_order"
+        Loaded="View_order_Loaded"
+        Title="ViewOrder" Height="450" Width="800">
+    <Grid>
+        <DockPanel LastChildFill="False" Margin="0,0,0,374" Background="#FF24671A"/>
+        <Label Content="View Order" Background="{Binding ElementName=dock1}"
+            FontFamily="arial" FontSize="26" 
+            VerticalAlignment="Top"
+            Width="auto" 
+            Height="40" 
+            Margin="304,10,350,0" 
+       />
+        <DataGrid x:Name="order_detail" d:ItemsSource="{d:SampleData ItemCount=5}" 
+            Margin="154,163,222,138" AutoGenerateColumns="True"              
+                  />
+        <Button x:Name="but_print" Content="Print" HorizontalAlignment="Left" 
+                Margin="428,323,0,0" VerticalAlignment="Top" Height="50" Width="150"
+                FontFamily="Arial" FontSize="16 " FontWeight="Bold"
+                Click="but_print_Click"
+                />
+        <Button x:Name="but_home" Content="Home" HorizontalAlignment="Left" 
+            Margin="227,323,0,0" VerticalAlignment="Top" Height="50" Width="150"
+            FontFamily="Arial" FontSize="16 " FontWeight="Bold"
+            Click="but_home_Click"
+                />
+
+    </Grid>
+</Window>

@@ -1,0 +1,153 @@
+﻿<Window x:Class="Inventory_Managerment.Manager_Guess"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Inventory_Managerment"
+        mc:Ignorable="d"
+        x:Name="ManagerGuess"
+        HorizontalAlignment="Center"
+        VerticalAlignment="Center"
+        Loaded="ManagerGuess_Loaded"
+        Title="Manager Guess" Height="435" Width="865">
+
+    <Grid RenderTransformOrigin="0.5,0.5">
+        <Grid.RenderTransform>
+            <TransformGroup>
+                <ScaleTransform x:Name="mc" 
+                                ScaleX="{Binding ElementName=Manager_Guess, Mode=OneWay}" 
+                                ScaleY="{Binding ElementName=Manager_Guess, Mode=OneWay}"
+                                CenterX="0"
+                                CenterY="0"/>
+                <SkewTransform/>
+                <RotateTransform/>
+                <TranslateTransform/>
+            </TransformGroup>
+        </Grid.RenderTransform>
+        <DockPanel x:Name="dockMC" 
+                   LastChildFill="False" 
+                   Height="100" Background="#FFFD0000" 
+                   Width="{Binding ElementName=ManagerGuess}" Margin="0,0,0,319"
+                   />
+        <Label Content="Management Customer" 
+               Background="{Binding ElementName=dock1}" 
+               FontFamily="arial" 
+               FontSize="26" Width="auto" 
+               Height="auto" Margin="286,21,287,357" 
+               />
+        <TextBox x:Name="txb_cusID" HorizontalAlignment="Left" 
+            Margin="38,128,0,0" TextWrapping="Wrap" 
+            Text="Customer ID" VerticalAlignment="Top" Width="220" 
+            FontFamily="Arial" FontSize="20" Height="NaN"
+            MouseDoubleClick="txb_cusID_MouseDoubleClick"
+                 
+                 />
+        <TextBox x:Name="txb_cusname" 
+            HorizontalAlignment="Left" Margin="38,175,0,0" 
+            TextWrapping="Wrap" Text="Customer Name" 
+            VerticalAlignment="Top" 
+            Width="{Binding ActualWidth, ElementName=txb_cusID, Mode=OneWay}" 
+            FontFamily="Arial" FontSize="20" Height="NaN" 
+            MouseDoubleClick="txb_cusname_MouseDoubleClick" 
+                 />
+        <TextBox x:Name="txb_cusphone" 
+            HorizontalAlignment="Left" Margin="38,219,0,0" 
+            TextWrapping="Wrap" Text="Customer Phone" 
+            VerticalAlignment="Top" 
+            Width="{Binding ActualWidth, ElementName=txb_cusID, Mode=OneWay}" 
+            FontFamily="Arial" FontSize="20" Height="NaN" 
+            MouseDoubleClick="txb_cusphone_MouseDoubleClick"
+                 />
+        <DataGrid x:Name="MG_DV" d:ItemsSource="{d:SampleData ItemCount=3}" 
+            Margin="338,150,129,107" FontFamily="Arial" FontSize="14" 
+            MouseUp="MG_DV_MouseUp"
+                  
+                  />
+        <Button x:Name="but_addMG" Content="Add" 
+                HorizontalAlignment="Left" Margin="38,272,0,0" VerticalAlignment="Top" 
+                Background="Red" FontFamily="Arial" FontSize="20" Width="70" Height="40" 
+                Click="but_addMG_Click"
+                />
+        <Button x:Name="but_editMG" Content="Edit" 
+                HorizontalAlignment="Left" Margin="113,272,0,0" VerticalAlignment="Top" 
+                Background="Red" FontFamily="Arial" FontSize="20" Width="70" 
+                Height="40"
+                Click="but_editMG_Click"
+                />
+        <Button x:Name="but_deleteMG" Content="Delete" HorizontalAlignment="Left" 
+                Margin="188,272,0,0" VerticalAlignment="Top" Background="Red" FontFamily="Arial" 
+                FontSize="20" Width="{Binding ActualWidth, ElementName=but_add, Mode=OneWay}" 
+                Height="40" 
+                Click="but_deleteMG_Click"
+                />
+        <Button x:Name="but_homeMG" Content="Home" 
+                HorizontalAlignment="Left" Margin="113,322,0,0" VerticalAlignment="Top" 
+                Background="Red" FontFamily="Arial" FontSize="20" Width="{Binding ActualWidth, ElementName=but_add, Mode=OneWay}" 
+                Height="40" Click="but_homeMG_Click" />
+        <Label HorizontalAlignment="Left" Margin="219,329,0,0" VerticalAlignment="Top" Height="67" 
+               Width="138" FontFamily="Arial" FontSize="20" Background="#FFFD00FF">
+            <Label Content="Order Count" HorizontalAlignment="Left" 
+                   VerticalAlignment="Center"
+            Background="{Binding ElementName=dock1}" 
+            FontFamily="arial" 
+            FontSize="14" Width="auto"           
+            Height="auto" RenderTransformOrigin="0.415,0.555" FontWeight="Bold" 
+               />
+        </Label>
+
+        <TextBox x:Name="txb_count_guessForm" Text="Count" HorizontalAlignment="Left" 
+            VerticalAlignment="Top"
+            Background="{Binding ElementName=dock1}" 
+            FontFamily="arial" 
+            FontSize="20" Width="auto" 
+             
+            Height="33" RenderTransformOrigin="0.415,0.555" 
+                 Margin="256,362,0,0" 
+                 FontWeight="Bold" 
+               />
+        <Label HorizontalAlignment="Left" Margin="417,329,0,0" VerticalAlignment="Top" 
+               Height="67" Width="138" FontFamily="Arial" 
+               FontSize="20" Background="#FF1EF500">
+            <Label Content="Order Amount" HorizontalAlignment="Left" 
+                VerticalAlignment="Center"
+                Background="{Binding ElementName=dock1}" 
+                FontFamily="arial" 
+                FontSize="14" Width="auto" 
+                   
+                Height="auto" RenderTransformOrigin="0.415,0.555" FontWeight="Bold" 
+               />
+        </Label>
+        <TextBox x:Name="txb_orderAmount" Text="Amount" HorizontalAlignment="Left" 
+            VerticalAlignment="Top"
+            Background="{Binding ElementName=dock1}" 
+            FontFamily="arial" 
+            FontSize="20 " Width="auto"     
+            Height="33" RenderTransformOrigin="0.415,0.555" Margin="454,362,0,0" FontWeight="Bold" 
+               />
+        <Label HorizontalAlignment="Left" Margin="636,329,0,0" VerticalAlignment="Top" 
+            Height="67" Width="138" FontFamily="Arial" 
+            FontSize="20" Background="Aqua">
+            <Label Content="Last order Date&#xD;&#xA;" HorizontalAlignment="Left" 
+                VerticalAlignment="Center"
+                Background="{Binding ElementName=dock1}" 
+                FontFamily="arial" 
+                FontSize="14" Width="auto"    
+                Height="auto" RenderTransformOrigin="0.415,0.555" FontWeight="Bold" 
+               />
+        </Label>
+        <TextBox x:Name="txb_date" Text="Date" HorizontalAlignment="Left" 
+            VerticalAlignment="Top"
+            Background="{Binding ElementName=dock1}" 
+            FontFamily="arial" 
+            FontSize="20  " Width="auto" 
+                   
+            Height="33" RenderTransformOrigin="0.415,0.555" Margin="673,362,0,0" FontWeight="Bold" 
+               />
+        <Label Content="Customer List" 
+            Background="{Binding ElementName=dock1}" 
+            FontFamily="arial" 
+            FontSize="26" Width="auto" 
+            Height="auto" Margin="391,99,182,279" 
+               />
+    </Grid>
+</Window>
